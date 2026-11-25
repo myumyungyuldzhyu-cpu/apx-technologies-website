@@ -1,80 +1,36 @@
-
 "use client";
 
+import { Phone, ArrowUpRight } from "lucide-react";
+import { useLanguage } from "./LanguageProvider";
+import styles from "./ContactSection.module.css";
+
 export default function ContactSection() {
+  const { language } = useLanguage();
+  const en = language === "en";
   return (
-    <section
-      id="contact"
-      style={{
-        padding: "100px 20px",
-        background: "#0b1020",
-        textAlign: "center",
-        color: "#ffffff",
-      }}
-    >
-      <p
-        style={{
-          color: "#b87aff",
-          letterSpacing: "3px",
-          fontSize: "22px",
-        }}
-      >
-        APX TECHNOLOGIES / CONTACT
-      </p>
-
-      <h2
-        style={{
-          fontSize: "clamp(30px, 5vw, 52px)",
-          margin: "24px 0",
-        }}
-      >
-        Имате идея за{" "}
-        <span style={{ color: "#f8f8f8" }}>
-          проект?
-        </span>
-      </h2>
-
-      <p
-        style={{
-          color: "#aeb8ce",
-          maxWidth: "540px",
-          margin: "0 auto 36px",
-          lineHeight: 1.8,
-        }}
-      >
-        Нека я превърнем в реалност.
-        Свържете се с нас, за да обсъдим
-        вашия проект.
-      </p>
-
-      <a
-        href="tel:+359899277511"
-        style={{
-          display: "block",
-          color: "#ffffff",
-          fontSize: "clamp(24px, 5vw, 36px)",
-          fontWeight: 700,
-          textDecoration: "none",
-          marginBottom: "30px",
-        }}
-      >
-        0899 277 511
-      </a>
-
-      <a
-        href="tel:+359899277511"
-        style={{
-          display: "inline-block",
-          padding: "16px 36px",
-          background: "#8548d8",
-          color: "#ffffff",
-          borderRadius: "12px",
-          fontWeight: 600,
-          textDecoration: "none",
-        }}
-      >
-        ☎ Обадете се
-      </a>
+    <section id="contact" className={styles.section} aria-labelledby="contact-title">
+      <div className={styles.scene} aria-hidden="true" />
+      <div className={styles.container}>
+        <div className={styles.copy}>
+          <p className={styles.eyebrow}>LET’S BUILD TOGETHER</p>
+          <h2 id="contact-title">{en ? "Are you ready to bring your " : "Готови ли сте да реализирате своята "}<span>{en ? "digital vision to life?" : "дигитална визия?"}</span></h2>
+          <p className={styles.description}>{en ? "Every great idea starts with a conversation. Let’s create the future together." : "Всяка голяма идея започва с разговор. Нека създадем бъдещето заедно."}</p>
+          <a className={styles.cta} href="tel:+359899277511">{en ? "Discuss your project" : "Обсъдете своя проект"} <ArrowUpRight size={19} aria-hidden="true" /></a>
+        </div>
+        <div className={styles.contact}>
+          <a className={styles.phone} href="tel:+359899277511" aria-label={en ? "Call +359 899 277 511" : "Обадете се на +359 899 277 511"}>
+            <span className={styles.phoneIcon}><Phone size={24} strokeWidth={1.6} aria-hidden="true" /></span>
+            <span className={styles.label}>{en ? "GET IN TOUCH" : "СВЪРЖЕТЕ СЕ С НАС"}</span>
+            <strong>+359 899 277 511</strong>
+            <span className={styles.call}>{en ? "Call us" : "Обадете се"} <ArrowUpRight size={15} aria-hidden="true" /></span>
+          </a>
+          <div className={styles.brand} aria-label="APX Technologies">
+            <div className={styles.logo}>AP<span>X</span></div>
+            <div className={styles.brandName}>TECHNOLOGIES</div>
+            <p>BUILT IN BULGARIA. THINKING GLOBAL.</p>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

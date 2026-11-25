@@ -1,12 +1,14 @@
-
 import AnimatedPortfolio from "@/components/AnimatedPortfolio";
 import WelcomeHero from "@/components/WelcomeHero";
+import LanguageProvider from "@/components/LanguageProvider";
 
 export default function Home() {
   return (
-    <main>
-      <WelcomeHero />
-      <AnimatedPortfolio />
-    </main>
+    <LanguageProvider>
+      <main>
+        <WelcomeHero />
+        <AnimatedPortfolio />
+      </main>
+    </LanguageProvider>
   );
 }

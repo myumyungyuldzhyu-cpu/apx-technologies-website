@@ -1,7 +1,7 @@
-
 "use client";
 
 import { useState } from "react";
+import { useLanguage } from "./LanguageProvider";
 import styles from "./PartnershipsSection.module.css";
 
 // Добави адреса на сайта, когато е готов.
@@ -11,6 +11,8 @@ const SPONSOR_FACEBOOK_URL =
   "https://www.facebook.com/p/IdealDom-Bulgaria-100076404750050/";
 
 export default function PartnershipsSection() {
+  const { language } = useLanguage();
+  const t = (bg: string, en: string) => language === "en" ? en : bg;
   const [showDetails, setShowDetails] = useState(false);
 
   return (
@@ -28,12 +30,11 @@ export default function PartnershipsSection() {
           </p>
 
           <h2 id="partnerships-heading">
-            Нашите <span>партньори и спонсори</span>
+            {t("Нашите", "Our")} <span>{t("партньори и спонсори", "partners and sponsors")}</span>
           </h2>
 
           <p>
-            Сътрудничество с бизнеси, които споделят нашите
-            ценности — качество, доверие и развитие.
+            {t("Сътрудничество с бизнеси, които споделят нашите ценности — качество, доверие и развитие.", "Collaborating with businesses that share our values — quality, trust and growth.")}
           </p>
         </div>
 
@@ -44,7 +45,7 @@ export default function PartnershipsSection() {
               <span className={styles.columnEyebrow}>
                 PARTNERS
               </span>
-              <h3>Нашите партньори</h3>
+              <h3>{t("Нашите партньори", "Our partners")}</h3>
             </div>
 
             <article className={styles.partnerCard}>
@@ -52,34 +53,31 @@ export default function PartnershipsSection() {
                 <img
                   className={styles.partnerImage}
                   src="/partners/nezemen-rai.png"
-                  alt="Неземен Рай — магазин за персонализирани подаръци"
+                  alt={t("Неземен Рай — магазин за персонализирани подаръци", "Nezemen Rai — personalised gift shop")}
                   loading="lazy"
                 />
               </div>
 
               <div className={styles.content}>
                 <span className={styles.partnerBadge}>
-                  ✧ Официален партньор
+                  {t("✧ Официален партньор", "✧ Official partner")}
                 </span>
 
                 <div className={styles.partnerName}>
                   <div>
                     <h3>Неземен Рай</h3>
-                    <p>— ПОДАРЪЦИ СЪС СМИСЪЛ —</p>
+                    <p>{t("— ПОДАРЪЦИ СЪС СМИСЪЛ —", "— GIFTS WITH MEANING —")}</p>
                   </div>
                 </div>
 
                 <p className={styles.description}>
-                  Онлайн магазин за уникални и персонализирани
-                  подаръци, създадени с внимание към детайла.
-                  Открийте оригинални идеи за всеки повод —
-                  със стил, емоция и лично отношение.
+                  {t("Онлайн магазин за уникални и персонализирани подаръци, създадени с внимание към детайла. Открийте оригинални идеи за всеки повод — със стил, емоция и лично отношение.", "An online store for unique, personalised gifts crafted with attention to detail. Discover original ideas for every occasion — with style, emotion and a personal touch.")}
                 </p>
 
                 <div className={styles.features}>
-                  <span>♢ Персонални подаръци</span>
-                  <span>✧ Уникални идеи</span>
-                  <span>♡ Лично отношение</span>
+                  <span>{t("♢ Персонални подаръци", "♢ Personalised gifts")}</span>
+                  <span>{t("✧ Уникални идеи", "✧ Unique ideas")}</span>
+                  <span>{t("♡ Лично отношение", "♡ Personal touch")}</span>
                 </div>
 
                 <div className={styles.actions}>
@@ -90,13 +88,13 @@ export default function PartnershipsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Посети уебсайта ↗
+                      {t("Посети уебсайта ↗", "Visit website ↗")}
                     </a>
                   ) : (
                     <span
                       className={`${styles.primaryButton} ${styles.disabledButton}`}
                     >
-                      Уебсайтът скоро ↗
+                      {t("Уебсайтът скоро ↗", "Website coming soon ↗")}
                     </span>
                   )}
 
@@ -109,18 +107,16 @@ export default function PartnershipsSection() {
                     aria-expanded={showDetails}
                   >
                     {showDetails
-                      ? "Скрий подробностите"
-                      : "Виж повече"}
+                      ? t("Скрий подробностите", "Hide details")
+                      : t("Виж повече", "Learn more")}
                   </button>
                 </div>
 
                 {showDetails && (
                   <div className={styles.details}>
-                    <strong>За партньорството</strong>
+                    <strong>{t("За партньорството", "About the partnership")}</strong>
                     <p>
-                      APX Technologies и „Неземен Рай“ споделят
-                      стремеж към качествени решения, креативност
-                      и добро отношение към клиентите.
+                      {t("APX Technologies и „Неземен Рай“ споделят стремеж към качествени решения, креативност и добро отношение към клиентите.", "APX Technologies and Nezemen Rai share a commitment to quality solutions, creativity and customer care.")}
                     </p>
                   </div>
                 )}
@@ -134,7 +130,7 @@ export default function PartnershipsSection() {
               <span className={styles.columnEyebrow}>
                 SPONSORS
               </span>
-              <h3>Нашите спонсори</h3>
+              <h3>{t("Нашите спонсори", "Our sponsors")}</h3>
             </div>
 
             <article className={styles.sponsorCard}>
@@ -147,7 +143,7 @@ export default function PartnershipsSection() {
                   href={SPONSOR_FACEBOOK_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Посети Facebook страницата на Идеал Дом България"
+                  aria-label={t("Посети Facebook страницата на Идеал Дом България", "Visit Ideal Dom Bulgaria on Facebook")}
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
@@ -159,19 +155,19 @@ export default function PartnershipsSection() {
                   <img
                     className={styles.sponsorLogo}
                     src="/partners/ideal-dom-bulgaria.png"
-                    alt="Идеал Дом България — спонсор на професионалното развитие на APX Technologies"
+                    alt={t("Идеал Дом България — спонсор на професионалното развитие на APX Technologies", "Ideal Dom Bulgaria — sponsor of APX Technologies professional development")}
                     loading="lazy"
                   />
                 </a>
 
                 <span className={styles.sponsorVisualCaption}>
-                  ИНВЕСТИЦИЯ В ЗНАНИЕТО
+                  {t("ИНВЕСТИЦИЯ В ЗНАНИЕТО", "INVESTING IN KNOWLEDGE")}
                 </span>
               </div>
 
               <div className={styles.sponsorContent}>
                 <span className={styles.sponsorBadge}>
-                  ✦ Спонсор на обучението
+                  {t("✦ Спонсор на обучението", "✦ Education sponsor")}
                 </span>
 
                 <h3 className={styles.sponsorName}>
@@ -179,7 +175,7 @@ export default function PartnershipsSection() {
                     href={SPONSOR_FACEBOOK_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Идеал Дом България — Facebook"
+                    aria-label={t("Идеал Дом България — Facebook", "Ideal Dom Bulgaria — Facebook")}
                     style={{
                       color: "inherit",
                       textDecoration: "none",
@@ -190,14 +186,11 @@ export default function PartnershipsSection() {
                 </h3>
 
                 <p className={styles.sponsorSubtitle}>
-                  СГЛОБЯЕМИ КЪЩИ И СЪВРЕМЕННИ РЕШЕНИЯ
+                  {t("СГЛОБЯЕМИ КЪЩИ И СЪВРЕМЕННИ РЕШЕНИЯ", "PREFABRICATED HOMES AND MODERN SOLUTIONS")}
                 </p>
 
                 <p className={styles.sponsorDescription}>
-                  Идеал Дом България подкрепя професионалното
-                  развитие на APX Technologies чрез спонсориране
-                  на обучения и придобиване на нови знания
-                  в областта на бизнес управлението.
+                  {t("Идеал Дом България подкрепя професионалното развитие на APX Technologies чрез спонсориране на обучения и придобиване на нови знания в областта на бизнес управлението.", "Ideal Dom Bulgaria supports the professional development of APX Technologies by sponsoring training and learning in business management.")}
                 </p>
 
                 <div className={styles.sponsorHighlight}>
@@ -207,12 +200,10 @@ export default function PartnershipsSection() {
 
                   <div>
                     <strong>
-                      Подкрепа за професионалното развитие
+                      {t("Подкрепа за професионалното развитие", "Supporting professional development")}
                     </strong>
                     <p>
-                      Обучения и международни сертификати
-                      от International Business Management
-                      Institute (IBMI).
+                      {t("Обучения и международни сертификати от International Business Management Institute (IBMI).", "Training and international certificates from the International Business Management Institute (IBMI).")}
                     </p>
                   </div>
                 </div>
@@ -231,9 +222,9 @@ export default function PartnershipsSection() {
                     textDecoration: "none",
                     cursor: "pointer",
                   }}
-                  aria-label="Посети Facebook страницата на Идеал Дом България"
+                  aria-label={t("Посети Facebook страницата на Идеал Дом България", "Visit Ideal Dom Bulgaria on Facebook")}
                 >
-                  Посети Facebook страницата ↗
+                  {t("Посети Facebook страницата ↗", "Visit Facebook page ↗")}
                 </a>
 
                 <div className={styles.sponsorFooter}>
@@ -241,9 +232,9 @@ export default function PartnershipsSection() {
                     ✧
                   </span>
                   <p>
-                    Различни индустрии.
+                    {t("Различни индустрии.", "Different industries.")}
                     <br />
-                    <strong>Обща визия за развитие.</strong>
+                    <strong>{t("Обща визия за развитие.", "A shared vision for growth.")}</strong>
                   </p>
                 </div>
               </div>
@@ -258,15 +249,14 @@ export default function PartnershipsSection() {
           </div>
 
           <div className={styles.joinText}>
-            <h3>Станете наш партньор</h3>
+            <h3>{t("Станете наш партньор", "Become our partner")}</h3>
             <p>
-              Искате да развиваме заедно нови идеи и проекти?
-              Свържете се с нас.
+              {t("Искате да развиваме заедно нови идеи и проекти? Свържете се с нас.", "Interested in developing new ideas and projects together? Get in touch.")}
             </p>
           </div>
 
           <a href="#contact" className={styles.joinButton}>
-            Свържи се с нас ↗
+            {t("Свържи се с нас ↗", "Contact us ↗")}
           </a>
         </div>
       </div>

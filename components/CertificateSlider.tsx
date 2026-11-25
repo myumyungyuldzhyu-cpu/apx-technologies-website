@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -7,6 +6,7 @@ import {
   useState,
   type TouchEvent,
 } from "react";
+import { useLanguage } from "./LanguageProvider";
 
 type Certificate = {
   id: string;
@@ -43,6 +43,8 @@ const certificates: Certificate[] = [
 const ANIMATION_DURATION = 1050;
 
 export default function CertificateSlider() {
+  const { language } = useLanguage();
+  const t = (bg: string, en: string) => language === "bg" ? bg : en;
   const [active, setActive] = useState(0);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [preview, setPreview] = useState<number | null>(null);
@@ -156,19 +158,19 @@ export default function CertificateSlider() {
         <span className="apx-showcase__eyebrow">
           APX TECHNOLOGIES
           <span className="apx-showcase__eyebrow-line" />
-          PROFESSIONAL DEVELOPMENT
+          {t("ПРОФЕСИОНАЛНО РАЗВИТИЕ", "PROFESSIONAL DEVELOPMENT")}
         </span>
 
         <div className="apx-showcase__title-row">
           <span className="apx-showcase__laurel">❧</span>
-          <h2>СЕРТИФИКАТИ</h2>
+          <h2>{t("СЕРТИФИКАТИ", "CERTIFICATES")}</h2>
           <span className="apx-showcase__laurel right">❧</span>
         </div>
 
         <p>
-          Постоянно развитие. Нови знания.
+          {t("Постоянно развитие. Нови знания.", "Continuous development. New knowledge.")}
           <br />
-          По-високи стандарти за всеки проект.
+          {t("По-високи стандарти за всеки проект.", "Higher standards for every project.")}
         </p>
       </header>
 
@@ -208,8 +210,8 @@ export default function CertificateSlider() {
                 }}
                 aria-label={
                   isActive && certificate.image
-                    ? `Увеличи сертификат ${certificate.title}`
-                    : `Покажи ${certificate.title}`
+                    ? `${t("Увеличи сертификат", "Enlarge certificate")} ${certificate.title}`
+                    : `${t("Покажи", "Show")} ${certificate.title}`
                 }
               >
                 <span className="apx-showcase__outer-frame">
@@ -217,7 +219,7 @@ export default function CertificateSlider() {
                     {certificate.image ? (
                       <img
                         src={certificate.image}
-                        alt={`IBMI сертификат: ${certificate.title}`}
+                        alt={`${t("IBMI сертификат:", "IBMI certificate:")} ${certificate.title}`}
                         draggable={false}
                       />
                     ) : (
@@ -232,10 +234,10 @@ export default function CertificateSlider() {
                           APX TECHNOLOGIES
                         </span>
 
-                        <strong>ОЧАКВАЙТЕ СКОРО</strong>
+                        <strong>{t("ОЧАКВАЙТЕ СКОРО", "COMING SOON")}</strong>
 
                         <span className="apx-showcase__upcoming-description">
-                          Следващото професионално постижение
+                          {t("Следващото професионално постижение", "The next professional achievement")}
                         </span>
 
                         <span className="apx-showcase__upcoming-line" />
@@ -255,7 +257,7 @@ export default function CertificateSlider() {
           className="apx-showcase__nav apx-showcase__nav--prev"
           onClick={previous}
           disabled={isMoving}
-          aria-label="Предишен сертификат"
+          aria-label={t("Предишен сертификат", "Previous certificate")}
         >
           <span>‹</span>
         </button>
@@ -265,7 +267,7 @@ export default function CertificateSlider() {
           className="apx-showcase__nav apx-showcase__nav--next"
           onClick={next}
           disabled={isMoving}
-          aria-label="Следващ сертификат"
+          aria-label={t("Следващ сертификат", "Next certificate")}
         >
           <span>›</span>
         </button>
@@ -275,8 +277,8 @@ export default function CertificateSlider() {
         <div className="apx-showcase__certificate-info">
           <span className="apx-showcase__info-label">
             {selected.image
-              ? "INTERNATIONAL CERTIFICATION"
-              : "COMING SOON"}
+              ? t("МЕЖДУНАРОДЕН СЕРТИФИКАТ", "INTERNATIONAL CERTIFICATION")
+              : t("ОЧАКВАЙТЕ СКОРО", "COMING SOON")}
           </span>
 
           <h3>{selected.title}</h3>
@@ -298,7 +300,7 @@ export default function CertificateSlider() {
                   : "apx-showcase__dot"
               }
               onClick={() => changeSlide(index)}
-              aria-label={`Покажи ${certificate.title}`}
+              aria-label={`${t("Покажи", "Show")} ${certificate.title}`}
               aria-current={index === active ? "true" : undefined}
             />
           ))}
@@ -309,7 +311,7 @@ export default function CertificateSlider() {
           className="apx-showcase__all"
           onClick={() => setGalleryOpen(true)}
         >
-          <span>Всички сертификати</span>
+          <span>{t("Всички сертификати", "All certificates")}</span>
           <span className="apx-showcase__all-icon">↗</span>
         </button>
       </footer>
@@ -319,7 +321,7 @@ export default function CertificateSlider() {
           className="apx-showcase__overlay"
           role="dialog"
           aria-modal="true"
-          aria-label="Всички сертификати"
+          aria-label={t("Всички сертификати", "All certificates")}
           onClick={() => setGalleryOpen(false)}
         >
           <div
@@ -329,13 +331,13 @@ export default function CertificateSlider() {
             <div className="apx-showcase__gallery-header">
               <div>
                 <span>APX TECHNOLOGIES</span>
-                <h3>Всички сертификати</h3>
+                <h3>{t("Всички сертификати", "All certificates")}</h3>
               </div>
 
               <button
                 type="button"
                 onClick={() => setGalleryOpen(false)}
-                aria-label="Затвори галерията"
+                aria-label={t("Затвори галерията", "Close gallery")}
               >
                 ×
               </button>
@@ -382,7 +384,7 @@ export default function CertificateSlider() {
           <button
             type="button"
             onClick={() => setPreview(null)}
-            aria-label="Затвори сертификата"
+            aria-label={t("Затвори сертификата", "Close certificate")}
           >
             ×
           </button>
@@ -401,8 +403,8 @@ export default function CertificateSlider() {
           isolation: isolate;
           overflow: hidden;
           width: 100%;
-          min-height: 960px;
-          padding: 105px 20px;
+          min-height: 0;
+          padding: 72px 20px;
           color: #fff;
           text-align: center;
           background:
@@ -418,10 +420,10 @@ export default function CertificateSlider() {
             ),
             linear-gradient(
               180deg,
-              #030814 0%,
+              #030a16 0%,
               #05142b 45%,
               #071a38 65%,
-              #020612 100%
+              #030a16 100%
             );
         }
 
@@ -513,7 +515,7 @@ export default function CertificateSlider() {
         }
 
         .apx-showcase__laurel {
-          color: #cba85e;
+          color: #75b9ff;
           font-size: 50px;
           opacity: 0.8;
           transform: rotate(-35deg);
@@ -638,20 +640,20 @@ export default function CertificateSlider() {
           width: 100%;
           height: 100%;
           padding: 9px;
-          border: 2px solid #d5ae63;
+          border: 2px solid #67b5ff;
           border-radius: 9px;
           background: linear-gradient(
             135deg,
             #1b63a4,
             #05162d 40%,
             #0a3672 80%,
-            #d5ad65
+            #348dff
           );
           box-shadow:
             0 0 0 3px rgba(26, 120, 255, 0.65),
             0 0 28px rgba(0, 125, 255, 0.7),
             0 0 65px rgba(0, 105, 255, 0.35),
-            inset 0 0 20px rgba(255, 200, 100, 0.2);
+            inset 0 0 20px rgba(80, 165, 255, 0.2);
         }
 
         .apx-showcase__certificate--center
@@ -773,7 +775,7 @@ export default function CertificateSlider() {
           background: linear-gradient(
             90deg,
             transparent,
-            #d5ad65,
+            #348dff,
             transparent
           );
         }
@@ -1348,6 +1350,9 @@ export default function CertificateSlider() {
             transition-duration: 0.01ms;
           }
         }
+        .apx-showcase { border-top: 1px solid #3479c233; }
+        .apx-showcase__title-row h2 { font-size: clamp(30px, 4vw, 54px); letter-spacing: 2px; }
+        .apx-showcase__outer-frame { border-radius: 8px; }
       `}</style>
     </section>
   );

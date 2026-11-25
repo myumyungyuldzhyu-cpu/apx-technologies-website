@@ -1,179 +1,52 @@
-
 "use client";
 
+import { useState } from "react";
+import CinematicExperience from "./CinematicExperience";
+import { useLanguage } from "./LanguageProvider";
 import styles from "./WelcomeHero.module.css";
 
 export default function WelcomeHero() {
+  const [open, setOpen] = useState(false);
+  const [cinematic, setCinematic] = useState(false);
+  const { language, setLanguage } = useLanguage();
+  const en = language === "en";
+  const links = [[en ? "Home" : "Начало", "#home"], [en ? "About" : "За нас", "#about"], [en ? "Portfolio" : "Портфолио", "#projects"], [en ? "Partnerships" : "Партньорства", "#partnerships"], [en ? "Contact" : "Контакти", "#contact"]];
   return (
-    <section
-      className={styles.track}
-      aria-label="Добре дошли в APX Technologies"
-    >
-      <div className={styles.sticky}>
-        <div className={styles.glow} aria-hidden="true" />
-
-        {/* ЛЯВО — НАШ ПАРТНЬОР: НЕЗЕМЕН РАЙ */}
-        <a
-          className={styles.partnerBanner}
-          href="#partnerships"
-          aria-label="Наш партньор Неземен Рай — разгледай партньорството"
-        >
-          <span
-            className={styles.partnerShine}
-            aria-hidden="true"
-          />
-
-          <div className={styles.partnerLabel}>
-            <svg
-              className={styles.handshake}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m2 12 4-4 4 1 3-2 5 2 4 4-4 5-3-2-3 2-3-2-3 1-4-5Z" />
-              <path d="m9 13 5 4M12 10l5 5M6 15l3 2" />
-            </svg>
-
-            <span>Наш партньор</span>
+    <section id="home" className={styles.hero}>
+      <div className={styles.art} aria-hidden="true" />
+      <header className={styles.header}>
+        <a href="#home" className={styles.brand} aria-label="APX Technologies">AP<span>X</span><small>TECHNOLOGIES</small></a>
+        <button type="button" className={styles.menu} onClick={() => setOpen(!open)} aria-expanded={open} aria-label={en ? "Menu" : "Меню"}>☰</button>
+        <nav className={`${styles.nav} ${open ? styles.open : ""}`} aria-label={en ? "Main navigation" : "Основна навигация"}>
+          {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+        </nav>
+        <div style={{display:"flex", alignItems:"center", gap:8, flexShrink:0}}>
+          <div role="group" aria-label={en ? "Language" : "Език"} style={{display:"flex", border:"1px solid #397bb4", borderRadius:20, padding:3, background:"#061225"}}>
+            {(["bg", "en"] as const).map(value => <button key={value} type="button" aria-pressed={language === value} onClick={() => setLanguage(value)} style={{border:0, borderRadius:16, padding:"6px 9px", fontSize:12, fontWeight:700, color:"white", background:language === value ? "#086bd9" : "transparent"}}>{value.toUpperCase()}</button>)}
           </div>
-
-          <span
-            className={styles.partnerDivider}
-            aria-hidden="true"
-          />
-
-          <div className={styles.partnerBrand}>
-            <img
-              className={styles.nrLogo}
-              src="/partners/nr-logo.png"
-              alt=""
-              width={52}
-              height={75}
-            />
-
-            <div className={styles.partnerText}>
-              <strong>Неземен Рай</strong>
-
-              <span
-                className={styles.partnerHeart}
-                aria-hidden="true"
-              >
-                ♥
-              </span>
-
-              <small>ПОДАРЪЦИ СЪС СМИСЪЛ</small>
-            </div>
-          </div>
-
-          <span
-            className={styles.partnerArrow}
-            aria-hidden="true"
-          >
-            ›
-          </span>
-        </a>
-
-        {/* ДЯСНО — НАШ СПОНСОР: ИДЕАЛ ДОМ БЪЛГАРИЯ */}
-        <a
-          className={`${styles.partnerBanner} ${styles.sponsorBanner}`}
-          href="https://www.facebook.com/p/IdealDom-Bulgaria-100076404750050/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Посети Facebook страницата на нашия спонсор Идеал Дом България"
-        >
-          <span
-            className={styles.partnerShine}
-            aria-hidden="true"
-          />
-
-          <div className={styles.partnerLabel}>
-            <svg
-              className={styles.handshake}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 2 14.8 9.2 22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2Z" />
-            </svg>
-
-            <span>Наш спонсор</span>
-          </div>
-
-          <span
-            className={styles.partnerDivider}
-            aria-hidden="true"
-          />
-
-          <div className={styles.partnerBrand}>
-            <img
-              className={styles.sponsorLogo}
-              src="/partners/ideal-dom-bulgaria.png"
-              alt=""
-              width={65}
-              height={65}
-            />
-
-            <div className={styles.partnerText}>
-              <strong>Идеал Дом България</strong>
-              <small>ПОДКРЕПА ЗА РАЗВИТИЕТО</small>
-            </div>
-          </div>
-
-          <span
-            className={styles.partnerArrow}
-            aria-hidden="true"
-          >
-            ›
-          </span>
-        </a>
-
-        {/* ЦЕНТРАЛНО APX ЛОГО — НЕПРОМЕНЕНО */}
-        <div
-          className={styles.center}
-          style={{
-            opacity: 1,
-            visibility: "visible",
-            transform: "none",
-          }}
-        >
-          <p className={styles.eyebrow}>
-            DIGITAL INNOVATION STUDIO
-          </p>
-
-          <h1 className={styles.title}>
-            Добре дошли в
-          </h1>
-
-          <div
-            className={styles.logo}
-            aria-label="APX Technologies"
-          >
-            <span>AP</span>
-            <span className={styles.blue}>X</span>
-          </div>
-
-          <p className={styles.technologies}>
-            Technologies
-          </p>
-
-          <p className={styles.description}>
-            От идея към реални дигитални решения.
-          </p>
+          <a className={styles.headerContact} href="tel:+359899277511">{en ? "Contact us" : "Свържи се с нас"}</a>
         </div>
-
-        <div className={styles.hint}>
-          <span>СКРОЛВАЙ НАДОЛУ</span>
-          <span aria-hidden="true">↓</span>
+      </header>
+      <div className={styles.content}>
+        <p className={styles.kicker}>APX TECHNOLOGIES</p>
+        <h1>WE CREATE<br/>THE DIGITAL<br/><strong>FUTURE.</strong></h1>
+        <p className={styles.motto}>{en ? "I don't wait for opportunities." : "Не чакам възможностите."}<br/>{en ? "I create them." : "Създавам ги."}</p>
+        <div className={styles.actions}>
+          <a className={styles.primary} href="#projects">{en ? "Discover APX" : "Открий APX"} <span>→</span></a>
+          <button type="button" className={styles.secondary} style={{ background: "transparent", border: 0, cursor: "pointer" }} onClick={() => setCinematic(true)}><span aria-hidden="true">▶</span> {en ? "Watch presentation" : "Гледай презентация"}</button>
         </div>
+      <button type="button" className={styles.cinemaCard} onClick={() => setCinematic(true)} aria-label={en ? "Watch The Next Dimension, 50 seconds" : "Гледай The Next Dimension, 50 секунди"}>
+        <span className={styles.cinemaPreview} aria-hidden="true"><span className={styles.cinemaPlay}>▶</span><span className={styles.cinemaDuration}>00:50</span></span>
+        <span className={styles.cinemaInfo}>
+          <span className={styles.cinemaEyebrow}>CINEMATIC EXPERIENCE</span>
+          <strong>THE NEXT DIMENSION</strong>
+          <span className={styles.cinemaMeta}><span>{en ? "Watch presentation" : "Гледай презентацията"} →</span><span>BG / EN</span></span>
+        </span>
+      </button>
       </div>
+      <div className={styles.global}>BULGARIA<br/><span>→</span><br/>GLOBAL</div>
+      <a className={styles.scroll} href="#projects">{en ? "Scroll" : "Надолу"} <i/></a>
+      {cinematic && <CinematicExperience onClose={() => setCinematic(false)} />}
     </section>
   );
 }

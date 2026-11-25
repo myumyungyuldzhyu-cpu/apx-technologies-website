@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useState } from "react";
+import { useLanguage } from "./LanguageProvider";
 
-const faqs = [
+const faqsBg = [
   {
     question: "Колко струва изработката на уебсайт?",
     answer:
@@ -46,7 +46,45 @@ const faqs = [
   },
 ];
 
+const faqsEn = [
+  {
+    "question": "How much does a website cost?",
+    "answer": "Every project is unique. Pricing depends on the design, functionality, complexity and specific requirements. We offer a free initial consultation, followed by a tailored quote."
+  },
+  {
+    "question": "How long does it take to build a website?",
+    "answer": "The timeline depends on the scope and functionality of the project. Before starting, we agree on the development stages and estimated completion date."
+  },
+  {
+    "question": "How does payment work?",
+    "answer": "Payment is made in two stages: 50% upfront when the project begins and the remaining 50% after completion and approval, before final handover."
+  },
+  {
+    "question": "Do you offer free technical support?",
+    "answer": "Yes. After handover, we provide 30 days of free technical support to resolve issues related to the agreed functionality."
+  },
+  {
+    "question": "Do I have to pay a monthly fee?",
+    "answer": "No. APX Technologies does not require a monthly technical support subscription. Additional services are agreed separately. Domain, hosting and external service costs may be payable independently of us."
+  },
+  {
+    "question": "Will I be able to manage my website myself?",
+    "answer": "Yes. If the project includes an administration panel, we provide initial training on managing content, products or other available features."
+  },
+  {
+    "question": "Can I add new features in the future?",
+    "answer": "Yes. Websites and platforms can be expanded with additional pages, features and integrations, depending on technical feasibility and future business needs."
+  },
+  {
+    "question": "How can I start a project with APX Technologies?",
+    "answer": "Contact us and tell us about your idea. We will discuss your goals, desired functionality and possible solutions, then provide a tailored proposal."
+  }
+];
+
 export default function FAQSection() {
+  const { language } = useLanguage();
+  const en = language === "en";
+  const faqs = en ? faqsEn : faqsBg;
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
   const toggle = (index: number) => {
@@ -68,14 +106,13 @@ export default function FAQSection() {
           </div>
 
           <h2>
-            Често задавани
+            {en ? "Frequently asked" : "Често задавани"}
             <br />
-            <span>въпроси</span>
+            <span>{en ? "questions" : "въпроси"}</span>
           </h2>
 
           <p>
-            Всичко, което трябва да знаете,
-            преди да започнем работа по вашия проект.
+            {en ? "Everything you need to know before we start working on your project." : "Всичко, което трябва да знаете, преди да започнем работа по вашия проект."}
           </p>
         </header>
 
@@ -146,18 +183,17 @@ export default function FAQSection() {
             ?
           </div>
 
-          <h3>Имате още въпроси?</h3>
+          <h3>{en ? "Have more questions?" : "Имате още въпроси?"}</h3>
 
           <p>
-            Разкажете ни за вашата идея.
-            Ще ви помогнем да намерите подходящото решение.
+            {en ? "Tell us about your idea. We will help you find the right solution." : "Разкажете ни за вашата идея. Ще ви помогнем да намерите подходящото решение."}
           </p>
 
           <a
             href="#contact"
             className="apx-faq__contact-button"
           >
-            Свържете се с нас
+            {en ? "Contact us" : "Свържете се с нас"}
             <span aria-hidden="true">↗</span>
           </a>
         </div>

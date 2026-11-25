@@ -1,12 +1,13 @@
-
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { useLanguage } from "./LanguageProvider";
 import styles from "./ProjectsGallery.module.css";
 
 type Project = {
   name: string;
   description: string;
+  descriptionEn: string;
   status: string;
   category: string;
   image: string;
@@ -18,6 +19,7 @@ const projects: Project[] = [
   {
     name: "APX Shoes",
     description: "Онлайн магазин за обувки",
+    descriptionEn: "Online shoe store",
     status: "В разработка",
     category: "E-COMMERCE",
     image: "/projects/apx-shoes.webp",
@@ -26,6 +28,7 @@ const projects: Project[] = [
   {
     name: "FIN-TEX",
     description: "Корпоративен сайт за иновативни строителни системи",
+    descriptionEn: "Corporate website for innovative construction systems",
     status: "Проект",
     category: "WEBSITE",
     image: "/projects/fin-tex.webp",
@@ -34,6 +37,7 @@ const projects: Project[] = [
   {
     name: "Перголи",
     description: "Концепция за сайт за перголи",
+    descriptionEn: "Website concept for pergolas",
     status: "Демо",
     category: "WEBSITE",
     image: "/projects/pergoli.webp",
@@ -42,6 +46,7 @@ const projects: Project[] = [
   {
     name: "APX Clothing",
     description: "Концепция за собствен моден бранд",
+    descriptionEn: "Concept for an independent fashion brand",
     status: "В разработка",
     category: "BRAND",
     image: "/projects/apx-clothing.webp",
@@ -50,6 +55,7 @@ const projects: Project[] = [
   {
     name: "APX Parfume",
     description: "Парфюмерия с продукти под бранда APX",
+    descriptionEn: "Perfume store featuring APX-branded products",
     status: "В разработка",
     category: "BRAND",
     image: "/projects/apx-parfume.webp",
@@ -58,6 +64,7 @@ const projects: Project[] = [
   {
     name: "Неземен Рай",
     description: "Онлайн магазин за подаръци",
+    descriptionEn: "Online gift store",
     status: "В разработка",
     category: "E-COMMERCE",
     image: "/projects/nezemen-rai.webp",
@@ -66,6 +73,7 @@ const projects: Project[] = [
   {
     name: "Делчеви – Мебели",
     description: "Концепция за сайт за мебелни решения",
+    descriptionEn: "Website concept for furniture solutions",
     status: "Проект",
     category: "WEBSITE",
     image: "/projects/delchevi-mebeli.webp",
@@ -74,6 +82,7 @@ const projects: Project[] = [
   {
     name: "Dentalux Premium",
     description: "Премиум демо сайт за дентална клиника",
+    descriptionEn: "Premium demo website for a dental clinic",
     status: "Демо",
     category: "WEBSITE",
     image: "/projects/dentalux-premium.webp",
@@ -83,6 +92,7 @@ const projects: Project[] = [
     name: "APX Care",
     description:
       "Платформа за грижа и сигурност на възрастни хора и връзка с близките",
+    descriptionEn: "Care and safety platform for older adults, connecting them with loved ones",
     status: "Проект",
     category: "PLATFORM",
     image: "/projects/apx-care.webp",
@@ -91,6 +101,7 @@ const projects: Project[] = [
   {
     name: "APX Chat",
     description: "Приложение за комуникация и съобщения",
+    descriptionEn: "Communication and messaging application",
     status: "В разработка",
     category: "PLATFORM",
     image: "/projects/apx-chat.webp",
@@ -99,6 +110,7 @@ const projects: Project[] = [
   {
     name: "APX Market Analysis",
     description: "Платформа за технически и пазарен анализ",
+    descriptionEn: "Technical and market analysis platform",
     status: "В разработка",
     category: "TRADING",
     image: "/projects/apx-market-analysis.webp",
@@ -107,6 +119,7 @@ const projects: Project[] = [
   {
     name: "APX Vision Studio",
     description: "Концепция за AI визуализации на интериори",
+    descriptionEn: "AI-powered interior visualization concept",
     status: "В разработка",
     category: "AI",
     image: "/projects/apx-vision-studio.webp",
@@ -115,6 +128,7 @@ const projects: Project[] = [
   {
     name: "Около Мен",
     description: "Регионален бизнес каталог",
+    descriptionEn: "Regional business directory",
     status: "Проект",
     category: "DIRECTORY",
     image: "/projects/okolo-men.webp",
@@ -123,6 +137,7 @@ const projects: Project[] = [
   {
     name: "APX Mobile",
     description: "Сайт за мобилни телефони и представяне на модели",
+    descriptionEn: "Website showcasing mobile phones and models",
     status: "В разработка",
     category: "E-COMMERCE",
     image: "/projects/apx-mobile.webp",
@@ -131,6 +146,7 @@ const projects: Project[] = [
   {
     name: "APX Detailing",
     description: "Сайт за автомобилен детайлинг, услуги и галерия",
+    descriptionEn: "Automotive detailing website, services and gallery",
     status: "В разработка",
     category: "WEBSITE",
     image: "/projects/apx-detailing.webp",
@@ -140,6 +156,7 @@ const projects: Project[] = [
     name: "APX Start",
     description:
       "Платформа за цели, обучение и практически материали",
+    descriptionEn: "Platform for goals, learning and practical resources",
     status: "В разработка",
     category: "PLATFORM",
     image: "/projects/apx-start.webp",
@@ -148,6 +165,7 @@ const projects: Project[] = [
   {
     name: "APX Wear",
     description: "Моден онлайн магазин",
+    descriptionEn: "Online fashion store",
     status: "В разработка",
     category: "E-COMMERCE",
     image: "/projects/apx-wear.webp",
@@ -166,7 +184,14 @@ const filters = [
   "DIRECTORY",
 ];
 
-function ProjectImage({ project }: { project: Project }) {
+const categoryBg: Record<string, string> = {
+  "ВСИЧКИ": "ВСИЧКИ", WEBSITE: "УЕБСАЙТ", "E-COMMERCE": "ОНЛАЙН МАГАЗИН",
+  PLATFORM: "ПЛАТФОРМА", TRADING: "ТРЕЙДИНГ", BRAND: "БРАНД", AI: "AI", DIRECTORY: "КАТАЛОГ",
+};
+const statusEn: Record<string, string> = {
+  "В разработка": "In development", "Проект": "Project", "Демо": "Demo",
+};
+function ProjectImage({ project, en }: { project: Project; en: boolean }) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -185,9 +210,9 @@ function ProjectImage({ project }: { project: Project }) {
           padding: 20,
         }}
       >
-        <span>{project.category}</span>
+        <span>{en ? project.category : categoryBg[project.category]}</span>
         <strong>{project.name}</strong>
-        <small>Проверете файла: {project.image}</small>
+        <small>{en ? "Check file:" : "Проверете файла:"} {project.image}</small>
       </div>
     );
   }
@@ -195,7 +220,7 @@ function ProjectImage({ project }: { project: Project }) {
   return (
     <img
       src={project.image}
-      alt={`Изглед от ${project.name}`}
+      alt={`${en ? "Preview of" : "Изглед от"} ${project.name}`}
       loading="lazy"
       onError={() => setFailed(true)}
       style={{
@@ -211,6 +236,16 @@ function ProjectImage({ project }: { project: Project }) {
 }
 
 export default function ProjectsGallery() {
+  const { language } = useLanguage();
+  const en = language === "en";
+  const rail = useRef<HTMLDivElement>(null);
+  const [position, setPosition] = useState(0);
+  function move(direction: number) {
+    const el = rail.current;
+    if (!el) return;
+    const card = el.firstElementChild as HTMLElement | null;
+    el.scrollBy({ left: direction * ((card?.offsetWidth ?? 300) + 20), behavior: "smooth" });
+  }
   const [filter, setFilter] = useState("ВСИЧКИ");
 
   const shown =
@@ -226,43 +261,52 @@ export default function ProjectsGallery() {
         </p>
 
         <h2>
-          Нашите <span>проекти.</span>
+          {en ? "Our" : "Нашите"} <span>{en ? "projects." : "проекти."}</span>
         </h2>
 
         <p>
-          Сайтове, онлайн магазини и собствени дигитални продукти
-          — от идея до работеща концепция.
+          {en ? "Websites, online stores and our own digital products — from idea to working concept." : "Сайтове, онлайн магазини и собствени дигитални продукти — от идея до работеща концепция."}
         </p>
       </div>
 
       <div
         className={styles.filters}
-        aria-label="Филтър по категория"
+        aria-label={en ? "Filter by category" : "Филтър по категория"}
       >
         {filters.map((f) => (
           <button
             key={f}
             type="button"
             className={filter === f ? styles.active : ""}
-            onClick={() => setFilter(f)}
+            onClick={() => { setFilter(f); rail.current?.scrollTo({ left: 0, behavior: "instant" }); setPosition(0); }}
             aria-pressed={filter === f}
           >
-            {f}
+            {en ? (f === "ВСИЧКИ" ? "ALL" : f) : categoryBg[f]}
           </button>
         ))}
       </div>
 
-      <div className={styles.grid}>
+      <div className={styles.controls}>
+        <span>{shown.length} {en ? (shown.length === 1 ? "PROJECT" : "PROJECTS") : "ПРОЕКТА"}</span>
+        <div className={styles.arrows}>
+          <button type="button" aria-label={en ? "Previous project" : "Предишен проект"} onClick={() => move(-1)}>←</button>
+          <button type="button" aria-label={en ? "Next project" : "Следващ проект"} onClick={() => move(1)}>→</button>
+        </div>
+      </div>
+      <div className={styles.grid} ref={rail} tabIndex={0} aria-label={en ? "Portfolio" : "Портфолио"} onScroll={(e) => {
+        const el = e.currentTarget;
+        setPosition(el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth));
+      }}>
         {shown.map((project, index) => (
           <article
             className={styles.card}
             key={project.name}
           >
             <div className={styles.visual}>
-              <ProjectImage project={project} />
+              <ProjectImage project={project} en={en} />
 
               <span className={styles.status}>
-                {project.status}
+                {en ? (statusEn[project.status] ?? project.status) : project.status}
               </span>
             </div>
 
@@ -270,25 +314,25 @@ export default function ProjectsGallery() {
               <span className={styles.index}>
                 {String(index + 1).padStart(2, "0")}
                 {" / "}
-                {project.category}
+                {en ? project.category : categoryBg[project.category]}
               </span>
 
               <h3>{project.name}</h3>
 
-              <p>{project.description}</p>
+              <p>{en ? project.descriptionEn : project.description}</p>
 
               {project.url ? (
                 <a
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Посети сайта на ${project.name}`}
+                  aria-label={`${en ? "Visit the website of" : "Посети сайта на"} ${project.name}`}
                 >
-                  Посети сайта ↗
+                  {en ? "Visit website" : "Посети сайта"} ↗
                 </a>
               ) : (
                 <span className={styles.noLink}>
-                  Представяне на проекта
+                  {en ? "Project showcase" : "Представяне на проекта"}
                 </span>
               )}
             </div>
@@ -296,8 +340,9 @@ export default function ProjectsGallery() {
         ))}
       </div>
 
+      <div className={styles.progress} aria-hidden="true"><span style={{ width: `${Math.max(8, position * 100)}%` }} /></div>
       <footer className={styles.footer}>
-        © 2026 APX Technologies · От идея към реално решение.
+        © 2026 APX Technologies · {en ? "From idea to real solution." : "От идея към реално решение."}
       </footer>
     </section>
   );
