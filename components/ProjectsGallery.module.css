@@ -4,3 +4,682 @@
 .controls{display:flex;align-items:center;justify-content:space-between;color:#83b8ed;font-size:10px;letter-spacing:.18em}.arrows{display:flex;gap:10px}.arrows button{width:42px;height:42px;border:1px solid #397eb9;border-radius:50%;background:#081a30;color:#c5eaff;font-size:22px;box-shadow:0 0 15px #168cff22}.arrows button:hover{background:#124b89;border-color:#8cdcff}.section button:focus-visible,.section a:focus-visible,.grid:focus-visible{outline:2px solid #b1e8ff;outline-offset:3px}
 .grid{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 3px 25px;scrollbar-width:thin;scrollbar-color:#367ab9 #081426;perspective:1200px}.card{flex:0 0 calc((100% - 60px)/4);min-width:230px;scroll-snap-align:start;display:flex;flex-direction:column;background:linear-gradient(155deg,#122b49,#060d1c 75%);border:1px solid #3976a8;border-radius:8px;overflow:hidden;box-shadow:0 0 18px #168cff20,inset 0 0 12px #168cff15;transition:transform .3s,border-color .3s,box-shadow .3s}.card:hover{transform:translateY(-5px) rotateX(2deg);border-color:#8ad8ff;box-shadow:0 0 24px #168cff55}.visual{aspect-ratio:16/10;position:relative;background:#081426;overflow:hidden}.visual img{height:100%;width:100%;object-fit:contain;display:block}.placeholder{height:100%;background:radial-gradient(circle,#2775ed44,transparent 70%)}.placeholder span{color:#7daaff;font-size:11px}.placeholder strong{font-size:24px}.placeholder small{color:#8794af;font-size:10px}.status{position:absolute;top:10px;right:10px;padding:6px 9px;background:#071323ee;border:1px solid #4589bf;border-radius:4px;font-size:10px;color:#d2ebff}.info{padding:18px;display:flex;flex:1;flex-direction:column}.index{font-size:10px;letter-spacing:.12em;color:#78a9ff}.info h3{font-size:20px;font-weight:700;margin:10px 0 7px}.info p{color:#aab6ce;line-height:1.5;font-size:13px;margin:0 0 18px}.info a,.noLink{margin-top:auto;font-size:12px}.info a{color:#82b4ff;font-weight:700}.noLink{color:#8798b4}.progress{height:2px;background:#19304a;margin:14px auto 0;max-width:240px}.progress span{display:block;height:100%;background:#55baff;box-shadow:0 0 10px #168cff;transition:width .15s}.footer{border-top:1px solid #29354a;margin-top:35px;padding-top:18px;color:#8594b1;font-size:12px;text-align:center}
 @media(max-width:1000px){.card{flex-basis:calc((100% - 40px)/3)}}@media(max-width:750px){.section{padding-top:45px}.card{flex-basis:calc((100% - 20px)/2)}.filters{gap:6px}}@media(max-width:520px){.card{flex-basis:85%;min-width:0}.grid{scroll-padding-left:3px}}@media(prefers-reduced-motion:reduce){.card,.progress span{transition:none}.card:hover{transform:none}}
+
+.projectRow + .projectRow{margin-top:42px;padding-top:28px;border-top:1px solid #29354a}.rowTitle{font-size:clamp(16px,2vw,24px);letter-spacing:.02em;color:#f6f8ff;margin:0 0 8px;font-weight:700}.completed{border-color:#35966f;color:#a6f1cd}.empty{color:#aab6ce;font-size:13px;padding:24px 3px}.arrows button:disabled{opacity:.35;cursor:default}
+
+/* APX CASE STUDIES */
+
+.info .caseStudy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid #3976a8;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #102b49, #081426);
+  color: #b9dfff;
+  text-decoration: none;
+  transition: background .25s, border-color .25s, box-shadow .25s;
+}
+
+.caseStudy svg {
+  flex-shrink: 0;
+  color: #82b4ff;
+}
+
+.caseStudyText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.caseStudyText strong {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.caseStudyText small {
+  color: #8ca5c5;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.info .caseStudy:hover {
+  background: linear-gradient(135deg, #164575, #10233d);
+  border-color: #8ad8ff;
+  box-shadow: 0 0 18px #168cff33;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info .caseStudy {
+    transition: none;
+  }
+}
+
+
+/* APX SIGNATURE BONUS PACKAGE */
+
+.standardLayout {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.projectDetails {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card.signatureCard {
+  flex-basis: calc((100% - 60px) / 2);
+  min-width: 460px;
+  border-color: #58baff;
+  border-radius: 12px;
+  background:
+    radial-gradient(
+      ellipse at 90% 65%,
+      #12395b88,
+      transparent 60%
+    ),
+    linear-gradient(155deg, #102b49, #060d1c 75%);
+  box-shadow:
+    0 0 24px #168cff33,
+    inset 0 0 18px #168cff18;
+}
+
+.signatureCard .visual {
+  aspect-ratio: 16 / 9;
+}
+
+.signatureLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+}
+
+.signatureLayout .projectDetails {
+  align-self: stretch;
+}
+
+.signatureLayout .projectDetails h3 {
+  font-size: clamp(18px, 1.8vw, 26px);
+  overflow-wrap: anywhere;
+}
+
+.signatureLayout .projectDetails p {
+  line-height: 1.55;
+}
+
+.bonusPackage {
+  position: relative;
+  min-width: 0;
+  padding: 14px 12px;
+  margin-top: 15px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background:
+    linear-gradient(145deg, #101e30, #07182e) padding-box,
+    linear-gradient(
+      130deg,
+      #ffe3a2,
+      #e7ae42 35%,
+      #fff0b8 60%,
+      #379dff 100%
+    ) border-box;
+  box-shadow:
+    0 0 15px #e7ae4255,
+    inset 0 0 12px #168fff22;
+  animation: bonusGlow 4s ease-in-out infinite;
+}
+
+.bonusHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: -28px;
+  margin-bottom: 14px;
+}
+
+.giftIcon {
+  flex-shrink: 0;
+  color: #ffe2a1;
+  filter: drop-shadow(0 0 7px #ffbd52);
+  transform: rotate(-8deg);
+}
+
+.bonusTitle {
+  display: block;
+  flex: 1;
+  padding: 9px 5px;
+  border: 1px solid #6fcaff;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #197bda, #06366f);
+  color: #fff;
+  text-align: center;
+  font-size: clamp(10px, 1vw, 15px);
+  font-weight: 800;
+  letter-spacing: .025em;
+  line-height: 1.2;
+  transform: rotate(-4deg);
+  box-shadow:
+    0 0 12px #168fff66,
+    0 -3px 12px #ffd26b66;
+}
+
+.bonusItems {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bonusItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bonusItem > div {
+  min-width: 0;
+}
+
+.bonusCheck {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: #c6ffed;
+  background: linear-gradient(145deg, #078c80, #034b49);
+  box-shadow: 0 0 12px #00d9a333;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.bonusItem strong {
+  display: block;
+  color: #f5f8ff;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.bonusItem small {
+  display: block;
+  margin-top: 3px;
+  color: #b7c8df;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.signatureCard .info .caseStudy {
+  margin-top: 20px;
+  padding: 15px 12px;
+  border-color: #4b9edb;
+  background: linear-gradient(135deg, #102b49, #07172d);
+  box-shadow: inset 0 0 12px #168fff15;
+}
+
+@keyframes bonusGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 12px #e7ae4244,
+      inset 0 0 12px #168fff22;
+  }
+  50% {
+    box-shadow:
+      0 0 22px #e7ae4288,
+      inset 0 0 18px #168fff33;
+  }
+}
+
+@media (max-width: 1000px) {
+  .card.signatureCard {
+    flex-basis: 65%;
+    min-width: 420px;
+  }
+}
+
+@media (max-width: 750px) {
+  .card.signatureCard {
+    flex-basis: 92%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .card.signatureCard {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .signatureCard .info {
+    padding: 14px 10px;
+  }
+
+  .signatureLayout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .signatureLayout .projectDetails h3 {
+    font-size: 17px;
+  }
+
+  .signatureLayout .projectDetails p {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .bonusPackage {
+    padding: 10px 7px;
+  }
+
+  .bonusHeader {
+    gap: 4px;
+    margin-top: -22px;
+    margin-bottom: 10px;
+  }
+
+  .giftIcon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .bonusTitle {
+    font-size: 9px;
+    padding: 7px 3px;
+  }
+
+  .bonusCheck {
+    width: 19px;
+    height: 19px;
+    font-size: 12px;
+  }
+
+  .bonusItem {
+    gap: 5px;
+  }
+
+  .bonusItem strong {
+    font-size: 11px;
+  }
+
+  .bonusItem small {
+    font-size: 10px;
+  }
+
+  .bonusItems {
+    gap: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bonusPackage {
+    animation: none;
+  }
+}
+
+
+/* APX COMPACT BONUS LAYOUT */
+
+/* Restore original card dimensions */
+
+.card.signatureCard {
+  flex-basis: calc((100% - 60px) / 4);
+  min-width: 230px;
+  border-radius: 8px;
+}
+
+.signatureCard .visual {
+  aspect-ratio: 16 / 10;
+}
+
+.signatureCard .info {
+  padding: 18px;
+}
+
+/* Restore original project information */
+
+.signatureLayout {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  flex: 1;
+}
+
+.signatureLayout .projectDetails h3 {
+  font-size: 20px;
+}
+
+.signatureLayout .projectDetails p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+/* PDF and bonus package side by side */
+
+.projectExtras {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.projectExtras:empty {
+  display: none;
+}
+
+.signatureCard .projectExtras {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.signatureCard .info .caseStudy {
+  margin: 0;
+  padding: 9px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+}
+
+.signatureCard .caseStudyText strong {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.signatureCard .caseStudyText small {
+  font-size: 9px;
+}
+
+.signatureCard .caseStudy > span:last-child {
+  align-self: flex-end;
+}
+
+/* Compact premium bonus sticker */
+
+.bonusPackage {
+  margin: 0;
+  padding: 9px 7px;
+  border-radius: 9px;
+}
+
+.bonusHeader {
+  gap: 4px;
+  margin-top: -17px;
+  margin-bottom: 10px;
+}
+
+.giftIcon {
+  width: 23px;
+  height: 23px;
+}
+
+.bonusTitle {
+  font-size: 9px;
+  padding: 6px 3px;
+  border-radius: 5px;
+  letter-spacing: 0;
+}
+
+.bonusItems {
+  gap: 8px;
+}
+
+.bonusItem {
+  gap: 5px;
+}
+
+.bonusCheck {
+  width: 16px;
+  height: 16px;
+  font-size: 11px;
+}
+
+.bonusItem strong {
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.bonusItem small {
+  font-size: 9px;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+/* Original responsive card sizes */
+
+@media (max-width: 1000px) {
+  .card.signatureCard {
+    flex-basis: calc((100% - 40px) / 3);
+    min-width: 230px;
+  }
+}
+
+@media (max-width: 750px) {
+  .card.signatureCard {
+    flex-basis: calc((100% - 20px) / 2);
+    min-width: 230px;
+  }
+}
+
+@media (max-width: 520px) {
+  .card.signatureCard {
+    flex-basis: 85%;
+    min-width: 0;
+  }
+
+  .signatureCard .info {
+    padding: 14px 12px;
+  }
+
+  .signatureCard .projectExtras {
+    gap: 7px;
+  }
+}
+
+@media (max-width: 360px) {
+  .signatureCard .projectExtras {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+
+/* APX GLOBAL CLIENT BONUS */
+
+.globalBonus {
+  position: absolute;
+  top: 48px;
+  left: clamp(18px, 4.5vw, 80px);
+  width: clamp(210px, 19vw, 290px);
+  padding: 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background:
+    linear-gradient(145deg, #10243c, #071426) padding-box,
+    linear-gradient(
+      135deg,
+      #fff0bb,
+      #dca642 35%,
+      #ffe2a1 65%,
+      #379dff
+    ) border-box;
+  box-shadow:
+    0 0 18px #e7ae4244,
+    inset 0 0 15px #168fff18;
+  animation: globalBonusGlow 4s ease-in-out infinite;
+  z-index: 2;
+}
+
+.globalBonusHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: -26px;
+  margin-bottom: 8px;
+}
+
+.globalGift {
+  flex-shrink: 0;
+  color: #ffe2a1;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 0 8px #ffbd52);
+}
+
+.globalBonusTitle {
+  flex: 1;
+  padding: 9px 5px;
+  border: 1px solid #6fcaff;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #197bda, #06366f);
+  color: #fff;
+  text-align: center;
+  font-size: clamp(11px, 1vw, 16px);
+  font-weight: 800;
+  transform: rotate(-4deg);
+  box-shadow:
+    0 0 12px #168fff66,
+    0 -3px 12px #ffd26b66;
+}
+
+.globalBonusSubtitle {
+  text-align: center;
+  color: #ffe2a1;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  padding: 5px 0 10px;
+  border-bottom: 1px solid #dca64244;
+}
+
+.globalBonusItems {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.globalBonusItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.globalBonusCheck {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #078c80, #034b49);
+  color: #c6ffed;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 0 12px #00d9a333;
+}
+
+.globalBonusItem strong {
+  display: block;
+  color: #f5f8ff;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.globalBonusItem small {
+  display: block;
+  color: #b7c8df;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.globalBonusFooter {
+  padding-top: 9px;
+  border-top: 1px solid #dca64244;
+  color: #ffe2a1;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-align: center;
+}
+
+@keyframes globalBonusGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 14px #e7ae4244,
+      inset 0 0 15px #168fff18;
+  }
+  50% {
+    box-shadow:
+      0 0 25px #e7ae4277,
+      inset 0 0 20px #168fff33;
+  }
+}
+
+/* Keep the centered heading clear of the sticker. */
+
+@media (min-width: 1251px) {
+  .heading {
+    max-width: min(850px, 48vw);
+  }
+
+  .section {
+    padding-top: 64px;
+  }
+}
+
+/* Tablet and mobile layout */
+
+@media (max-width: 1250px) {
+  .globalBonus {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 290px;
+    max-width: 100%;
+    margin: 0 auto 30px;
+  }
+}
+
+@media (max-width: 520px) {
+  .globalBonus {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .globalBonusTitle {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globalBonus {
+    animation: none;
+  }
+}
+
+/* APX GLOBAL BONUS SPACING FIX */
+
+@media (min-width: 1251px) {
+  .section > .projectRow:first-of-type {
+    margin-top: 40px;
+  }
+
+  .filters {
+    margin-bottom: 60px;
+  }
+}

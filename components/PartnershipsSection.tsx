@@ -4,8 +4,7 @@ import { useState } from "react";
 import { useLanguage } from "./LanguageProvider";
 import styles from "./PartnershipsSection.module.css";
 
-// Добави адреса на сайта, когато е готов.
-const PARTNER_URL = "";
+const PARTNER_URL = "https://www.nezemenray.shop";
 
 const SPONSOR_FACEBOOK_URL =
   "https://www.facebook.com/p/IdealDom-Bulgaria-100076404750050/";
@@ -71,7 +70,7 @@ export default function PartnershipsSection() {
                 </div>
 
                 <p className={styles.description}>
-                  {t("Онлайн магазин за уникални и персонализирани подаръци, създадени с внимание към детайла. Открийте оригинални идеи за всеки повод — със стил, емоция и лично отношение.", "An online store for unique, personalised gifts crafted with attention to detail. Discover original ideas for every occasion — with style, emotion and a personal touch.")}
+                  {t("Онлайн магазин за уникални и персонализирани подаръци, създадени с внимание към детайла. Открийте оригинални идеи за всеки повод — със стил, емоция и лично отношение. Онлайн магазинът е разработен от APX Technologies и вече приема поръчки.", "An online store for unique, personalised gifts crafted with attention to detail. Discover original ideas for every occasion — with style, emotion and a personal touch. The online store was developed by APX Technologies and is now accepting orders.")}
                 </p>
 
                 <div className={styles.features}>

@@ -1,9 +1,13 @@
 "use client";
 
+import AnimatedFlag from "./AnimatedFlag";
+
 import { useState } from "react";
 import CinematicExperience from "./CinematicExperience";
 import { useLanguage } from "./LanguageProvider";
 import styles from "./WelcomeHero.module.css";
+
+const ACCEPTING_PROJECTS: boolean = true;
 
 export default function WelcomeHero() {
   const [open, setOpen] = useState(false);
@@ -13,7 +17,9 @@ export default function WelcomeHero() {
   const links = [[en ? "Home" : "Начало", "#home"], [en ? "About" : "За нас", "#about"], [en ? "Portfolio" : "Портфолио", "#projects"], [en ? "Partnerships" : "Партньорства", "#partnerships"], [en ? "Contact" : "Контакти", "#contact"]];
   return (
     <section id="home" className={styles.hero}>
-      <div className={styles.art} aria-hidden="true" />
+      <div className={styles.art} aria-hidden="true">
+        <AnimatedFlag />
+      </div>
       <header className={styles.header}>
         <a href="#home" className={styles.brand} aria-label="APX Technologies">AP<span>X</span><small>TECHNOLOGIES</small></a>
         <button type="button" className={styles.menu} onClick={() => setOpen(!open)} aria-expanded={open} aria-label={en ? "Menu" : "Меню"}>☰</button>
@@ -29,6 +35,10 @@ export default function WelcomeHero() {
       </header>
       <div className={styles.content}>
         <p className={styles.kicker}>APX TECHNOLOGIES</p>
+        <div className={`${styles.availability} ${!ACCEPTING_PROJECTS ? styles.unavailable : ""}`}>
+          <span className={styles.availabilityDot} aria-hidden="true" />
+          {ACCEPTING_PROJECTS ? (en ? "AVAILABLE FOR NEW PROJECTS" : "ПРИЕМАМЕ НОВИ ПРОЕКТИ") : (en ? "CURRENTLY FULLY BOOKED" : "В МОМЕНТА СМЕ ЗАЕТИ")}
+        </div>
         <h1>WE CREATE<br/>THE DIGITAL<br/><strong>FUTURE.</strong></h1>
         <p className={styles.motto}>{en ? "I don't wait for opportunities." : "Не чакам възможностите."}<br/>{en ? "I create them." : "Създавам ги."}</p>
         <div className={styles.actions}>

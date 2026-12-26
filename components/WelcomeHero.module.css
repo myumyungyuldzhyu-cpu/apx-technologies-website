@@ -34,3 +34,56 @@
 @media(max-width:640px){
   .cinemaCard{margin-top:22px;}
 }
+
+.availability{display:inline-flex;align-items:center;gap:10px;width:fit-content;padding:9px 15px;margin-bottom:20px;border:1px solid #34d39959;border-radius:30px;background:#06281ea6;color:#6ee7b7;font-size:10px;font-weight:700;letter-spacing:.12em;backdrop-filter:blur(12px)}
+.availabilityDot{position:relative;width:8px;height:8px;flex-shrink:0;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399}
+.availabilityDot:after{content:"";position:absolute;inset:-4px;border:1px solid #34d399;border-radius:50%;animation:availabilityPulse 2s infinite}
+.unavailable{color:#fbbf24;border-color:#fbbf2459;background:#302409}
+.unavailable .availabilityDot{background:#fbbf24;box-shadow:none}.unavailable .availabilityDot:after{animation:none;border-color:#fbbf24}
+@keyframes availabilityPulse{from{transform:scale(.7);opacity:1}to{transform:scale(2);opacity:0}}
+@media(max-width:640px){.availability{font-size:9px;padding:8px 12px;margin-bottom:16px}}
+@media(prefers-reduced-motion:reduce){.availabilityDot:after{animation:none}}
+
+
+/* APX FLAG ANIMATION */
+
+.animatedFlag {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  height: 112%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 1648 / 928;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .animatedFlag {
+    height: 100%;
+    right: auto;
+    left: 65%;
+    top: 50%;
+    transform: translate(-65%, -50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .animatedFlag {
+    height: 400px;
+    right: auto;
+    left: 60%;
+    top: 80px;
+    transform: translateX(-60%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animatedFlag {
+    display: none;
+  }
+}
