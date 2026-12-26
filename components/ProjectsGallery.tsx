@@ -24,6 +24,23 @@ const projects: Project[] = [
     url: null,
   },
   {
+    name: "Неземен Рай",
+    description: "Онлайн магазин за подаръци",
+    status: "В разработка",
+    category: "E-COMMERCE",
+    image: "/projects/nezemen-rai.webp",
+    url: null,
+  },
+  {
+    name: "Rio Grande Restaurant",
+    description:
+      "Премиум демонстрационен уебсайт за ресторант с кинематографично влизане, анимирани врати, интерактивно меню с цени и адаптивен дизайн.",
+    status: "Завършен проект",
+    category: "WEBSITE",
+    image: "/projects/rio-grande.webp",
+    url: "https://rio-grande.apxtechnologies.dev",
+  },
+  {
     name: "FIN-TEX",
     description: "Корпоративен сайт за иновативни строителни системи",
     status: "Проект",
@@ -53,14 +70,6 @@ const projects: Project[] = [
     status: "В разработка",
     category: "BRAND",
     image: "/projects/apx-parfume.webp",
-    url: null,
-  },
-  {
-    name: "Неземен Рай",
-    description: "Онлайн магазин за подаръци",
-    status: "В разработка",
-    category: "E-COMMERCE",
-    image: "/projects/nezemen-rai.webp",
     url: null,
   },
   {
