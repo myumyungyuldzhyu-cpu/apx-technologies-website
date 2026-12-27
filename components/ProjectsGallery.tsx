@@ -41,6 +41,15 @@ const projects: Project[] = [
   },
   
   {
+    name: "APX Residence",
+    description: "Демонстрационен уебсайт за жилищна сграда с интерактивен избор на етажи и апартаменти, архитектурни планове и интериорни визуализации.",
+    descriptionEn: "Residential property demo website with interactive floor and apartment selection, architectural plans and interior visualisations.",
+    status: "Демо",
+    category: "WEBSITE",
+    image: "/projects/residence-hero.png",
+    url: null, // След активиране: "https://residence.apxtechnologies.dev"
+  },
+  {
     name: "Rio Grande Restaurant",
     description:
       "Премиум демонстрационен уебсайт за ресторант с кинематографично влизане, анимирани врати, интерактивно меню с цени и адаптивен дизайн.",
@@ -303,7 +312,7 @@ function ProjectRow({ items, en, completed }: { items: Project[]; en: boolean; c
                 <ProjectImage project={project} en={en} />
               )}
 
-              <span className={`${styles.status} ${project.status === "Завършен проект" ? styles.completed : ""}`}>
+              <span className={`${styles.status} ${project.status !== "В разработка" ? styles.completed : ""}`}>
                 {en ? (statusEn[project.status] ?? project.status) : project.status}
               </span>
             </div>
@@ -556,8 +565,8 @@ export default function ProjectsGallery() {
         ))}
       </div>
 
-      <ProjectRow key={`completed-${filter}`} items={shown.filter(p => p.status === "Завършен проект")} en={en} completed />
-      <ProjectRow key={`development-${filter}`} items={shown.filter(p => p.status !== "Завършен проект")} en={en} completed={false} />
+      <ProjectRow key={`completed-${filter}`} items={shown.filter(p => p.status !== "В разработка")} en={en} completed />
+      <ProjectRow key={`development-${filter}`} items={shown.filter(p => p.status === "В разработка")} en={en} completed={false} />
       <footer className={styles.footer}>
         © 2026 APX Technologies · {en ? "From idea to real solution." : "От идея към реално решение."}
       </footer>
