@@ -47,7 +47,7 @@ const projects: Project[] = [
     status: "Демо",
     category: "WEBSITE",
     image: "/projects/residence-hero.png",
-    url: null, // След активиране: "https://residence.apxtechnologies.dev"
+    url: "https://residence.apxtechnologies.dev"
   },
   {
     name: "Rio Grande Restaurant",
